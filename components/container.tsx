@@ -9,7 +9,7 @@ export default function Container({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto max-w-[52rem] px-4", className)} {...rest}>
+    <div className={cn("mx-auto w-full max-w-2xl px-4", className)} {...rest}>
       {children}
     </div>
   );
