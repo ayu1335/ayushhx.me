@@ -41,7 +41,7 @@ function Gallery() {
   }
 
   return (
-    <Container className="max-w-5xl pt-6">
+    <Container className="pt-8">
       <p className="text-foreground mx-auto max-w-[40rem] text-base text-pretty">
         I love travelling, exploring new places, and collecting little moments
         along the way. From unfamiliar streets to breathtaking landscapes, I'm

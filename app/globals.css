@@ -1,9 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/hanken-grotesk";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 html {
   color-scheme: light;
@@ -12,9 +22,8 @@ html {
 }
 
 :root {
-  --font-schibsted-grotesk:
-    "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --primary-font: var(--font-schibsted-grotesk);
+  --font-hanken-grotesk:
+    "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --primary: oklch(0.205 0 0);
   --theme-bg: #f7f7f7;
   --background: oklch(1 0 0);
@@ -27,7 +36,7 @@ html {
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #6d7074;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -59,13 +68,13 @@ html {
   --primary-foreground: #1c1917;
   --card: #1c1917;
   --muted: #292524;
-  --muted-foreground: #a8a29e;
+  --muted-foreground: #a8aab0;
   --border: #44403c;
   --ring: #a8a29e;
 }
 
 @theme inline {
-  --font-display: var(--primary-font);
+  --font-display: var(--font-hanken-grotesk);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-theme-bg: var(--theme-bg);

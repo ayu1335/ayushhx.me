@@ -1,4 +1,5 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
+import { IconDownload } from "@tabler/icons-react";
+import { createFileRoute } from "@tanstack/react-router";
 import Container from "@/components/container";
 import { pageTitle, SITE_URL } from "@/lib/site";
 
@@ -14,30 +15,37 @@ export const Route = createFileRoute("/resume")({
 
 function Resume() {
   return (
-    <Container className="max-w-5xl pt-8">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-primary text-2xl font-medium">Resume</h1>
-        <div className="flex flex-wrap gap-3 text-sm">
-          <a href={resumeUrl} className="underline underline-offset-4">
-            Open PDF
-          </a>
-          <a href={resumeUrl} download className="underline underline-offset-4">
-            Download PDF
-          </a>
-        </div>
-      </div>
-      <object
-        aria-label="Ayush Thakur's resume"
-        data={resumeUrl}
-        type="application/pdf"
-        className="bg-card h-[75dvh] min-h-96 w-full rounded-lg border"
-      >
-        <p className="p-4">
-          <a href={resumeUrl} className="underline">
-            Open the resume PDF
-          </a>
+    <Container className="pt-8 sm:pt-10">
+      <header>
+        <h1 className="text-primary text-3xl font-bold">Resume</h1>
+        <p className="text-muted-foreground mt-1">
+          View and download my professional resume.
         </p>
-      </object>
+      </header>
+      <hr className="border-border mt-12 mb-7 sm:mt-14" />
+      <div className="bg-card relative overflow-hidden rounded-lg border">
+        <object
+          aria-label="Ayush Thakur's resume"
+          data={`${resumeUrl}#toolbar=0&navpanes=0`}
+          type="application/pdf"
+          className="block h-[75dvh] min-h-96 w-full"
+        >
+          <p className="p-4">
+            <a href={resumeUrl} className="underline">
+              Open the resume PDF
+            </a>
+          </p>
+        </object>
+        <a
+          href={resumeUrl}
+          download
+          aria-label="Download resume PDF"
+          title="Download resume PDF"
+          className="absolute top-3 right-5 grid size-10 place-items-center rounded-md bg-black/80 text-white hover:bg-black"
+        >
+          <IconDownload aria-hidden size={20} />
+        </a>
+      </div>
     </Container>
   );
 }

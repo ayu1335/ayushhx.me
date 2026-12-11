@@ -5,7 +5,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: () => {
-        const urls = ["/", "/gallery", "/resume"];
+        const urls = ["/", "/work", "/projects", "/gallery", "/resume"];
         const body = urls
           .map((path) => `<url><loc>${SITE_URL}${path}</loc></url>`)
           .join("\n");

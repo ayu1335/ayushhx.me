@@ -1,21 +1,80 @@
-import Container from "./container";
+import { SocialLink } from "@/components/social-link";
+import {
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconBrandX,
+} from "@tabler/icons-react";
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { SITE_NAME, SITE_PAGES, SOCIALS } from "@/lib/site";
+import Container from "./container";
+
+const profiles = [
+  { ...SOCIALS.x, Icon: IconBrandX },
+  { ...SOCIALS.linkedin, Icon: IconBrandLinkedin },
+  { ...SOCIALS.github, Icon: IconBrandGithub },
+];
+
 export const Footer = () => {
   return (
-    <Container className="pb-10">
-      <footer className="my-8 flex flex-col items-center gap-4">
+    <footer className="mt-8">
+      <Container className="py-8">
         <Signature />
-        <p className="text-muted-foreground text-center text-sm text-balance">
-          Built upon the amazing work of{" "}
-          <a
-            className="underline underline-offset-4"
-            href="https://www.manuarora.in/?utm_source=chatgpt.com"
-          >
-            Manu Paaji
-          </a>
-        </p>
-      </footer>
-    </Container>
+      </Container>
+      <div className="border-t">
+        <Container className="py-10 sm:py-12">
+          <div className="grid gap-8 sm:grid-cols-[2fr_1fr]">
+            <nav aria-labelledby="footer-navigate">
+              <h2
+                id="footer-navigate"
+                className="text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+              >
+                Navigate
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {SITE_PAGES.map(({ to, label }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      activeOptions={{ exact: true }}
+                      className="text-muted-foreground hover:text-primary aria-[current=page]:text-primary transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div>
+              <h2
+                id="footer-connect"
+                className="text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+              >
+                Connect
+              </h2>
+              <ul
+                aria-labelledby="footer-connect"
+                className="mt-4 flex flex-wrap gap-2"
+              >
+                {profiles.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <SocialLink
+                      href={href}
+                      label={label}
+                      Icon={Icon}
+                      className="text-muted-foreground hover:bg-muted hover:text-primary grid size-10 place-items-center rounded-lg border transition-colors"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="text-muted-foreground mt-8 border-t pt-6 text-sm">
+            © {new Date().getUTCFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
+        </Container>
+      </div>
+    </footer>
   );
 };
 

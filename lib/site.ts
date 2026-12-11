@@ -1,5 +1,13 @@
 export const SITE_URL = "https://ayushhx.me";
 export const SITE_NAME = "Ayush Thakur";
+export const SITE_PAGES = [
+  { to: "/", label: "Home" },
+  { to: "/work", label: "Work" },
+  { to: "/projects", label: "Projects" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/resume", label: "Resume" },
+] as const;
+
 export const DEFAULT_TITLE = "Ayush Thakur | Software Engineer";
 export const DEFAULT_DESCRIPTION =
   "Ayush Thakur's software engineering portfolio.";
