@@ -97,7 +97,7 @@ export function toggleTheme(button: HTMLButtonElement) {
         {
           duration: 580,
           easing: "cubic-bezier(0.25, 0.45, 0.55, 0.85)",
-          fill: "both",
+          fill: "backwards",
           pseudoElement: "::view-transition-new(root)",
         },
       );

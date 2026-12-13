@@ -5,6 +5,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Let the circular reveal handle the color change in a single animation. */
+html:active-view-transition * {
+  transition: none !important;
+}
+
 ::view-transition-group(root) {
   animation: none;
 }
