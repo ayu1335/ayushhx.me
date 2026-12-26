@@ -1,4 +1,4 @@
-import { IconMoon, IconSun } from "@tabler/icons-react";
+import { IconBat } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 import { useCallback, useRef } from "react";
 import { SITE_PAGES } from "@/lib/site";
@@ -143,11 +143,10 @@ export function Navbar() {
         <button
           type="button"
           aria-label="Toggle theme"
-          onClick={(event) => toggleTheme(event.currentTarget)}
+          onClick={toggleTheme}
           className={iconButton}
         >
-          <IconMoon aria-hidden className="size-[18px] dark:hidden" />
-          <IconSun aria-hidden className="hidden size-[18px] dark:block" />
+          <IconBat aria-hidden className="size-5" />
         </button>
       </Container>
     </header>

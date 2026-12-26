@@ -18,19 +18,33 @@
   }
 }
 
-/* Let the circular reveal handle the color change in a single animation. */
-html:active-view-transition * {
-  transition: none !important;
-}
-
-::view-transition-group(root) {
+.bat-transition::view-transition-group(root),
+.bat-transition::view-transition-old(root) {
   animation: none;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
+.bat-transition::view-transition-old(root),
+.bat-transition::view-transition-new(root) {
   mix-blend-mode: normal;
+}
+
+.bat-transition::view-transition-new(root) {
+  mask: url("/bat-mask.svg") center / 0 0 no-repeat;
+  animation: bat-theme-reveal 950ms both;
+}
+
+@keyframes bat-theme-reveal {
+  0% {
+    mask-size: 0 0;
+    animation-timing-function: ease-out;
+  }
+  19%, 27% {
+    mask-size: 7rem 7rem;
+    animation-timing-function: cubic-bezier(.58, .08, .3, 1);
+  }
+  100% {
+    mask-size: 650vmax 650vmax;
+  }
 }
 
 html {
