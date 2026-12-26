@@ -53,61 +53,29 @@ async function playSwitchClick() {
   source.start();
 }
 
-export function toggleTheme(button: HTMLButtonElement) {
-  void playSwitchClick().catch(() => {
-    // Audio availability is independent of the theme preference.
-  });
-
+export function toggleTheme() {
+  void playSwitchClick().catch(() => {});
   const root = document.documentElement;
   const dark = !(activeReveal?.dark ?? root.classList.contains("dark"));
   activeReveal?.transition.skipTransition();
+  activeReveal = undefined;
 
-  if (
-    !document.startViewTransition ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    activeReveal = undefined;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.remove("bat-transition");
     applyTheme(dark);
     return;
   }
 
-  const bounds = button.getBoundingClientRect();
-  const x = bounds.left + bounds.width / 2;
-  const y = bounds.top + bounds.height / 2;
-  const cornerDistance = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  );
-  // Move the antialiased edge past the farthest corner before swapping snapshots.
-  const radius = cornerDistance + 24;
+  root.classList.add("bat-transition");
   const transition = document.startViewTransition(() => {
     if (activeReveal?.transition === transition) applyTheme(dark);
   });
   activeReveal = { transition, dark };
-
-  void transition.ready
-    .then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0 at ${x}px ${y}px)`,
-            `circle(${radius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 580,
-          easing: "cubic-bezier(0.25, 0.45, 0.55, 0.85)",
-          fill: "backwards",
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
-    })
-    .catch(() => {
-      // The reveal can be skipped when another toggle starts.
-    });
-
   const finish = () => {
-    if (activeReveal?.transition === transition) activeReveal = undefined;
+    if (activeReveal?.transition === transition) {
+      activeReveal = undefined;
+      root.classList.remove("bat-transition");
+    }
   };
   void transition.finished.then(finish, finish);
 }

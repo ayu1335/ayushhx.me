@@ -8,11 +8,26 @@ const images = import.meta.glob<string>(
   { eager: true, import: "default", query: "?url&no-inline" },
 );
 
+// Reserve each thumbnail's space before its lazy-loaded image arrives.
+const dimensions: Record<string, readonly [number, number]> = {
+  "2aec33d1-4790-42fe-a1e0-9cf7ccf810ae.jpg": [868, 1160],
+  "53dd8b11-ba26-4ee9-82b6-217ffb04cf6b.jpg": [868, 1160],
+  "56babf40-17be-4c09-8ae5-4e3a7365ffa2.jpg": [960, 1280],
+  "91975a6f-a9d7-4b8f-9203-9e6ba05e5451.jpg": [1280, 853],
+  "a04764b5-ef65-4c49-a3cd-aabaf505eac2.jpg": [960, 1280],
+  "d00f4c98-c95d-47c7-bc91-1edd9e0e6656.jpg": [1086, 1448],
+  "f078dbea-bf01-4301-b28a-fa70d9306ab0.jpg": [1086, 1448],
+  "f5aa8354-2a54-4475-a197-21c79d78f699.jpg": [1448, 1086],
+  "image copy.png": [1448, 1086],
+  "image.png": [1080, 1080],
+};
+
 const photos = Object.keys(images)
   .sort()
   .map((path) => ({
     path,
     src: images[path],
+    size: dimensions[path.slice(path.lastIndexOf("/") + 1)] ?? [3, 4],
     alt: path
       .slice(path.lastIndexOf("/") + 1)
       .replace(/\.[^.]+$/, "")
@@ -56,7 +71,7 @@ function Gallery() {
             <button
               key={photo.path}
               type="button"
-              className="mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl bg-linear-to-br from-foreground/10 via-foreground/5 to-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2"
               aria-label={`View ${photo.alt}`}
               onClick={() => {
                 setActiveIndex(index);
@@ -68,7 +83,9 @@ function Gallery() {
                 alt={photo.alt}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full"
+                width={photo.size[0]}
+                height={photo.size[1]}
+                className="block h-auto w-full"
               />
             </button>
           ))}

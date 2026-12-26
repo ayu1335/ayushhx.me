@@ -83,7 +83,7 @@ const Signature = () => (
     role="img"
     aria-label="Ayush"
     viewBox="0 0 184 58"
-    className="mx-auto h-8"
+    className="mx-auto h-8 text-red-600 dark:text-red-400"
   >
     {[
       "M4 43 C14 36 25 13 34 7 C42 3 34 28 37 41 M13 31 Q28 27 42 28",
